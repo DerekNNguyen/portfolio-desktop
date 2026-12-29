@@ -1,0 +1,42 @@
+.win.mini{animation:mini .18s ease-in forwards;pointer-events:none}
+@keyframes mini{to{opacity:0;transform:translateY(60vh) scale(.3)}}
+#ctx{transition:opacity .12s,translate .12s,display .12s allow-discrete;max-height:100%;overflow:auto}
+#ctx[hidden]{opacity:0;translate:0 8px;pointer-events:none}
+@starting-style{#ctx{opacity:0;translate:0 8px}}
+.icon svg{transition:translate .1s}.icon:hover svg{translate:0 -2px}.icon.sel svg{animation:pick .18s steps(3)}
+@keyframes pick{50%{scale:.88}}
+.key:not(:disabled):hover,#bar button:hover,.title button:hover{filter:brightness(1.08)}
+.title button{font-size:17px;font-weight:600}
+#tasks button[aria-pressed=true]{font-weight:600;background:#fff}
+.body{padding:20px;line-height:1.6}
+.path{font:14px Pixel,monospace;padding:5px 8px;background:#fff;box-shadow:var(--in);flex:1;min-width:140px}
+.grid{gap:14px}.body .icon.file{padding:8px;gap:6px;align-items:stretch;background:#f1eef7;box-shadow:var(--out)}
+.file span{font:600 16px Pixel,monospace;text-align:left}.file em{font:14px/1.4 "IBM Plex Sans",sans-serif;text-align:left}
+.thumb.mock{background:linear-gradient(#3b2a78 0 14%,transparent 0),linear-gradient(#b9b0d0 0 0) 10% 36%/45% 10% no-repeat,linear-gradient(#d5cfe2 0 0) 10% 56%/30% 7% no-repeat,linear-gradient(#ffb35c 0 0) 90% 70%/34% 45% no-repeat,#ece8f4}
+.thumb.mock b{font-weight:400;background:#fff;border:1px solid var(--ink);padding:0 6px;align-self:end;margin-bottom:6px}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}.case dl{display:contents}.case section dt{margin-top:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.hero-shot{max-height:260px}
+.paper{min-height:0;text-align:left;border:1px solid var(--ink);box-shadow:4px 4px 0 #0003;padding:24px}
+.paper h4{font:600 16px Pixel,monospace;border-bottom:2px solid var(--title);margin:18px 0 8px}
+.paper i{display:block;height:9px;margin:8px 0;background:#e4dfee}.paper i:last-child{width:60%}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;padding:10px;background:#f1eef7;box-shadow:var(--in);font-size:14px}
+.body form{grid-template-columns:1fr 1fr;gap:8px 12px}.body form>:nth-child(n+3){grid-column:1/-1}.body form>button{justify-self:start}
+.time li{padding:10px 14px;background:#f1eef7;box-shadow:var(--out)}.time li::before{top:14px}.time p{margin:0}
+#boot{position:fixed;inset:0;z-index:100000;display:grid;place-content:center;justify-items:center;gap:18px;padding:20px;background:#1b1535;color:#fff;font-family:Pixel,monospace;text-align:center;transition:opacity .35s}
+#boot.done{opacity:0;pointer-events:none}
+#boot h2{font-size:clamp(26px,7vw,44px)}
+#boot .load{width:min(280px,70vw);height:22px;padding:3px;background:var(--face);box-shadow:var(--in)}
+#boot .load i{display:block;width:100%;height:100%;background:repeating-linear-gradient(90deg,var(--title) 0 10px,transparent 10px 13px);animation:load 2.4s steps(16) forwards}
+@keyframes load{from{width:0}}
+@media(max-width:700px){
+.key,#ctx button{min-height:44px}
+#ctx.start{width:min(300px,100% - 8px)}
+#icons{gap:12px 4px}
+}
+@container (max-width:520px){.case,.pair,.body form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+#boot .key{color:var(--ink);min-width:110px;min-height:44px}
+
+.sites .file svg{align-self:center}.sites .file span,.sites .file em{text-align:center}
+.face svg{width:80px;height:80px}.duties{margin:6px 0 0 18px}.body a{overflow-wrap:anywhere}.paper{max-width:560px;text-align:left;border-style:solid}.paper h4{margin:18px 0 8px}
